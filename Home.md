@@ -1,1 +1,1 @@
-[Loading in C++ for OpenGL](../Buffer-Loading-OpenGL)
+[Loading in C++ for OpenGL](Buffer-Loading-OpenGL)
