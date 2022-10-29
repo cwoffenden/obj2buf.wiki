@@ -93,19 +93,19 @@ GLenum getDataType(unsigned const type) {
  * \param[in] bytes size of the metadata (e.g. \c 4 for a \c uint32 )
  * \return retrieved value
  */
-GLuint getBufMeta(unsigned const offset, unsigned bytes = 4) {
+GLuint getBufMeta(unsigned const offset, unsigned const bytes = 4) {
     if ((offset + bytes) < sizeof(objBuf)) {
         switch (bytes) {
         case 1:
             return objBuf[offset];
         case 2: {
             uint16_t temp = 0;
-            memcpy(&temp, objBuf + offset, 2);
+            memcpy(&temp, objBuf + offset, bytes);
             return temp;
         }
         case 4: {
             uint32_t temp = 0;
-            memcpy(&temp, objBuf + offset, 4);
+            memcpy(&temp, objBuf + offset, bytes);
             return temp;
         }
         default:
