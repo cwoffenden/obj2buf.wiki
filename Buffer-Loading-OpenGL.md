@@ -115,6 +115,28 @@ GLuint getBufMeta(unsigned const offset, unsigned const bytes = 4) {
     return 0;
 }
 ```
+The index buffer data type needs determining:
+```c++
+/**
+ * Helper to determine the index buffer data type (inferred from the buffer size
+ * in bytes and the number of indices).
+ *
+ * \note Whilst byte and int types can be stored, short should always be
+ * supported by all APIs and hardware.
+ *
+ * \return GL enum for unsigned \c BYTE, \c SHORT or \c INT
+ */
+GLenum getIndexType() {
+	switch (getBufMeta(META_IBUF_BYTES) / getBufMeta(META_NUM_INDICES)) {
+	case 1:
+		return GL_UNSIGNED_BYTE;
+	case 2:
+		return GL_UNSIGNED_SHORT;
+	default:
+		return GL_UNSIGNED_INT;
+	}
+}
+```
 The attribute indices need binding to the names used in the shader, e.g.:
 ```c++
 glBindAttribLocation(progId, VERT_POSN_ID, "aPosn");
@@ -154,5 +176,5 @@ for (unsigned n = 0; n < getBufMeta(META_NUM_ATTRIBS, 1); n++) {
 ```
 Then to draw simply:
 ```c++
-glDrawElements(GL_TRIANGLES, getBufMeta(META_NUM_INDICES), GL_UNSIGNED_SHORT, 0);
+glDrawElements(GL_TRIANGLES, getBufMeta(META_NUM_INDICES), getIndexType(), 0);
 ```
