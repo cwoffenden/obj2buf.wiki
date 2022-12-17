@@ -1,0 +1,3 @@
+The entire buffer (including the optional metadata) can be compressed with the `-z` option. Since this is a regular Zstd _frame_ it follows the same conventions for loading: call `ZSTD_getFrameContentSize()`, which will verify the frame's _magic_ and return the uncompressed size, create a buffer large enough for the content, then call `ZSTD_decompress()` to expand the content.
+
+Example code to follow.
