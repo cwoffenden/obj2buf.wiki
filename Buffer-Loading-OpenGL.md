@@ -7,17 +7,20 @@ To make this clearer all the offsets are named, and these are the same regardles
  * also zero) the content is unindexed triangles.
  */
 enum MetaOffset {
-    META_MAGIC_TEST  =  0, /**< Endianness test/file \e magic. (\c uint16). */
-    META_VBUF_OFFSET =  2, /**< Offset to the start of the vertex data (\c uint32). */
-    META_VBUF_BYTES  =  6, /**< Number of vertex data bytes (\c uint32). */
-    META_IBUF_OFFSET = 10, /**< Offset to the start of the index data (\c uint32). */
-    META_IBUF_BYTES  = 14, /**< Number of index data bytes (\c uint32). */
-    META_NUM_INDICES = 18, /**< Number of triangle indices to draw (\c uint32). */
-    META_MESH_SCALE  = 22, /**< Mesh scale to draw at the original size (3x \c float32). */
-    META_MESH_BIAS   = 34, /**< Mesh bias to restore the origin (3x \c float32). */
-    META_VERT_STRIDE = 46, /**< Single vertex stride in bytes (\c uint8). */
-    META_NUM_ATTRIBS = 47, /**< Number of vertex attributes (\c uint8). */
-    META_ATTR_OFFSET = 48, /**< Start of the attribute data (\c n x 4x \c uint8). */
+    META_MAGIC_TEST  =  0, /**< Endianness test/file \e magic. (\c uint16 ). */
+    META_SHORTCODE   =  2, /**< Endianness test/file \e magic. (\c uint16 ). */
+    META_VBUF_OFFSET =  6, /**< Offset to the start of the vertex data (\c uint32 ). */
+    META_VBUF_BYTES  = 10, /**< Number of vertex data bytes (\c uint32 ). */
+    META_IBUF_OFFSET = 14, /**< Offset to the start of the index data (\c uint32 ). */
+    META_IBUF_BYTES  = 18, /**< Number of index data bytes (\c uint32 ). */
+    META_NUM_INDICES = 22, /**< Number of triangle indices to draw (\c uint32 ). */
+    META_MESH_SCALE  = 26, /**< Mesh scale to draw at the original size (3x \c float32 ). */
+    META_MESH_BIAS   = 38, /**< Mesh bias to restore the origin (3x \c float32 ). */
+    META_PACK_TANS   = 50, /**< Where the encoded tangents pair are packed (\c uint8 ). */
+    META_PACK_SIGN   = 51, /**< Where the optional tangent sign is packed (\c uint8 ). */
+    META_VERT_STRIDE = 52, /**< Single vertex stride in bytes (\c uint8 ). */
+    META_NUM_ATTRIBS = 53, /**< Number of vertex attributes (\c uint8 ). */
+    META_ATTR_OFFSET = 54, /**< Start of the attribute data (\c n x 4x \c uint8 ). */
     META_MAGIC  =  0xBDA7, /**< \e Magic number at the start of the metadata. */
     META_CIGAM  =  0xA7BD, /**< \c META_MAGIC with the wrong endianness. */
 };
@@ -127,14 +130,14 @@ The index buffer data type needs determining:
  * \return GL enum for unsigned \c BYTE, \c SHORT or \c INT
  */
 GLenum getIndexType() {
-	switch (getBufMeta(META_IBUF_BYTES) / getBufMeta(META_NUM_INDICES)) {
-	case 1:
-		return GL_UNSIGNED_BYTE;
-	case 2:
-		return GL_UNSIGNED_SHORT;
-	default:
-		return GL_UNSIGNED_INT;
-	}
+    switch (getBufMeta(META_IBUF_BYTES) / getBufMeta(META_NUM_INDICES)) {
+    case 1:
+        return GL_UNSIGNED_BYTE;
+    case 2:
+        return GL_UNSIGNED_SHORT;
+    default:
+        return GL_UNSIGNED_INT;
+    }
 }
 ```
 The attribute indices need binding to the names used in the shader, e.g.:
